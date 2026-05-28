@@ -27,6 +27,7 @@ playServicesMaps = "19.0.0"
 playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 kotlinxCoroutines = "1.8.1"
+datastore = "1.1.1"
 googlePlaces = "4.0.0"
 googleGmsGoogleServices = "4.4.4"
 androidx-work = "2.11.2"
@@ -85,6 +86,8 @@ accompanist-permissions = { module = "com.google.accompanist:accompanist-permiss
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutines" }
 material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "composeMultiplatform" }
 google-places = { module = "com.google.android.libraries.places:places", version.ref = "googlePlaces" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-database = { group = "com.google.firebase", name = "firebase-database" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }

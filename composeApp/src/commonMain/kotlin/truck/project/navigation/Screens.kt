@@ -14,6 +14,11 @@ sealed class Screens {
     }
 
     @Serializable
+    data object Onboarding : Screens() {
+        const val route = "onboarding"
+    }
+
+    @Serializable
     data object Selection : Screens() {
         const val route = "selection"
     }

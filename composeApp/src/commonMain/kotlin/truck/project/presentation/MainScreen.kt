@@ -8,7 +8,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import org.koin.compose.koinInject
-import truck.project.data.remote.FirebaseConfig
+import truck.project.core.data.remote.FirebaseConfig
+import truck.project.features.onboarding.data.OnboardingStorage
 import truck.project.designsystem.theme.DsTheme
 import truck.project.designsystem.theme.ThemeMode
 import truck.project.navigation.NavGraph
@@ -19,8 +20,10 @@ fun MainScreen() {
     val snackbarHostState = remember { SnackbarHostState() }
     val navController = rememberNavController()
     val firebaseConfig = koinInject<FirebaseConfig>()
+    val onboardingStorage = koinInject<OnboardingStorage>()
     
     var isMaintenanceMode by remember { mutableStateOf(false) }
+    val isOnboardingCompleted by onboardingStorage.isOnboardingCompleted.collectAsState(initial = true)
 
     LaunchedEffect(Unit) {
         firebaseConfig.fetchAndActivate { success ->
@@ -40,6 +43,7 @@ fun MainScreen() {
                 NavGraph(
                     navController = navController,
                     isMaintenanceMode = isMaintenanceMode,
+                    isOnboardingCompleted = isOnboardingCompleted,
                     onSkipMaintenance = { isMaintenanceMode = false }
                 )
             }

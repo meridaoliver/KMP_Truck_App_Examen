@@ -49,6 +49,8 @@ kotlin {
             implementation(libs.navigation.compose)
             implementation(libs.kotlinx.datetime)
             implementation(libs.material.icons.extended)
+            implementation(libs.androidx.datastore.preferences)
+            implementation(libs.androidx.datastore.preferences.core)
 
             //ktor
             implementation(libs.ktor.client.core)
@@ -98,7 +100,7 @@ android {
 }
 
 room {
-    schemaDirectory("$projectDir/schemas")
+    schemaDirectory(projectDir.path + "/schemas")
 }
 
 dependencies {

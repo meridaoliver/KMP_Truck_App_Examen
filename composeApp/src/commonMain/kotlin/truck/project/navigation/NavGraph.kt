@@ -29,20 +29,39 @@ import truck.project.features.driver.presentation.dispatch.DriverDispatchScreen
 import truck.project.features.driver.presentation.trip.DriverEnRouteScreen
 import truck.project.features.driver.presentation.trip.DriverCloseTripScreen
 import truck.project.features.driver.presentation.trip.DriverTripViewModel
+import truck.project.features.onboarding.presentation.OnboardingScreen
+import truck.project.features.onboarding.presentation.OnboardingViewModel
 import truck.project.presentation.MaintenanceScreen
 
 @Composable
 fun NavGraph(
     navController: NavHostController,
     isMaintenanceMode: Boolean,
+    isOnboardingCompleted: Boolean,
     onSkipMaintenance: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     NavHost(
         navController = navController,
-        startDestination = if (isMaintenanceMode) Screens.Maintenance.route else Screens.Selection.route,
+        startDestination = when {
+            isMaintenanceMode -> Screens.Maintenance.route
+            !isOnboardingCompleted -> Screens.Onboarding.route
+            else -> Screens.Selection.route
+        },
         modifier = modifier
     ) {
+        composable(Screens.Onboarding.route) {
+            val viewModel: OnboardingViewModel = koinViewModel()
+            OnboardingScreen(
+                viewModel = viewModel,
+                onFinished = {
+                    navController.navigate(Screens.Selection.route) {
+                        popUpTo(Screens.Onboarding.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+
         composable(Screens.Selection.route) {
             val viewModel: SelectionViewModel = koinViewModel()
             val effect by viewModel.effect.collectAsState(initial = null)

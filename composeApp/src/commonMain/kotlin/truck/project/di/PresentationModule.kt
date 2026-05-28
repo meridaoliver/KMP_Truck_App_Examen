@@ -9,6 +9,7 @@ import truck.project.features.fleet.presentation.viewmodel.TruckViewModel
 import truck.project.features.admin.presentation.forms.NewTruckViewModel
 import truck.project.features.admin.presentation.forms.NewDriverViewModel
 import truck.project.features.driver.presentation.trip.DriverTripViewModel
+import truck.project.features.onboarding.presentation.OnboardingViewModel
 
 val presentationModule = module {
     viewModelOf(::TruckViewModel)
@@ -18,4 +19,5 @@ val presentationModule = module {
     viewModelOf(::NewTruckViewModel)
     viewModelOf(::NewDriverViewModel)
     viewModelOf(::DriverTripViewModel)
+    viewModelOf(::OnboardingViewModel)
 }

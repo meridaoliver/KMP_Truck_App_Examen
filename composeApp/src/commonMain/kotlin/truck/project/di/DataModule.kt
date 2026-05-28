@@ -4,6 +4,8 @@ import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
@@ -17,8 +19,11 @@ import truck.project.features.admin.data.repository.AdminRepositoryImpl
 import truck.project.features.admin.domain.repository.AdminRepository
 import truck.project.features.driver.data.repository.DriverTripRepositoryImpl
 import truck.project.features.driver.domain.repository.DriverTripRepository
+import truck.project.features.onboarding.data.OnboardingStorage
 
 val dataModule = module {
+    single { OnboardingStorage(get()) }
+
     single {
         HttpClient {
             install(ContentNegotiation) {
